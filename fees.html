@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fees Entry</title>
+</head>
+<body>
+
+<h2>Fees Entry</h2>
+
+<input id="name" placeholder="Student Name"><br><br>
+<input id="amount" placeholder="Amount"><br><br>
+
+<button onclick="submitFees()">Submit</button>
+
+<script>
+function submitFees() {
+  fetch("http://localhost:3000/fees", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: document.getElementById("name").value,
+      amount: document.getElementById("amount").value
+    })
+  })
+  .then(res => res.json())
+  .then(data => alert(data.message));
+}
+</script>
+
+</body>
+</html>

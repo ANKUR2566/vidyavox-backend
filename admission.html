@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admission Form</title>
+</head>
+<body>
+
+<h2>Admission Form</h2>
+
+<input id="name" placeholder="Enter Name"><br><br>
+<input id="class" placeholder="Enter Class"><br><br>
+
+<button onclick="submitData()">Submit</button>
+
+<script>
+function submitData() {
+  fetch("http://localhost:3000/admission", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name: document.getElementById("name").value,
+      class: document.getElementById("class").value
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message);
+  });
+}
+</script>
+
+</body>
+</html>

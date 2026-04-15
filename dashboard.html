@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f9;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 10px;
+      display: inline-block;
+      width: 200px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>School ERP Dashboard</h1>
+
+<div class="card">
+  <h3>Total Admissions</h3>
+  <p id="admissions"></p>
+</div>
+
+<div class="card">
+  <h3>Total Fees</h3>
+  <p id="fees"></p>
+</div>
+
+<script>
+fetch("http://localhost:3000/dashboard")
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("admissions").innerText = data.totalAdmissions;
+    document.getElementById("fees").innerText = "₹ " + data.totalFees;
+  });
+</script>
+
+</body>
+</html>
